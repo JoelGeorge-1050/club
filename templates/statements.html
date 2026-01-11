@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block statement %}
+
+    <div class="statements-div">
+        {% if statements | length < 1 %}
+        <h1>No statements in the systems</h1>
+
+        {% else %}    
+            <table>
+                <tr>
+                    <th> months</th>
+                    
+                </tr>
+                {% for statement in statements%}
+                <tr>
+                    <td><a href="{{ url_for('statement_details',statement_id=statement.statement_id) }}">{{ statement.statement_month }}</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    </div>
+    <div>
+        <form action="{{url_for('new_statement')}}" method="get">
+            <input type="submit" value="Add new statement" id="add_statement_btn"/>
+        </form>
+    </div>
+
+{% endblock %}

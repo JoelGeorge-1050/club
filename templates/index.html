@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block head %}<title> Uniquez</title>{% endblock %}
+
+{% block content %}
+
+<h1> Welcome to Uniquez </h1>
+<div class = "content">
+    {% if members | length < 1 %}
+        <h2>NO data in the db</h2>
+    {% else %}
+        <table>
+            <tr>
+                {% for column in members[0].keys() %}
+                    <th>{{column}}</th>
+                    {% endfor %}
+            </tr>
+            {% for member in members%}
+            <tr>
+                <td>{{ member.member_id}}</td>
+                <td>{{ member.name}}</td>  
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+</div>
+{% endblock %}  

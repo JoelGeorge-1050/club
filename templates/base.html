@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<div class="nav_bar">
+    <ul>
+        <li><a href="/statements">statements</a></li>
+        <li><a href="/subscription">subscription</a></li>
+         <li><a href="/loan">loan</a></li>
+         <li><a href="/members">members</a></li>
+    </ul>
+</div>
+    {% block content %}{% endblock %}
+    {% block statement %}{% endblock %}
+    {% block statement_details %}{% endblock %}
+    {% block loan_details %}{% endblock %}
+    {% block loan_for_statements %} {% endblock %}
+    {% block subscription_details %}{% endblock %}
+    {% block new_statement %} {% endblock %}
+</body>
+</html>

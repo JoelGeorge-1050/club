@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block loan_for_statements %}
+
+<div class="loan_statements">
+    <h1>{{month}} Loan</h1>
+    <table>
+        
+        <tr>
+            {% for heading in loans[0].keys()%}
+            <th>{{heading}}</th>
+            {% endfor %}
+        </tr>
+        {% for loan in loans %}
+            <tr>
+                {% for column in loan.keys()%}
+                <td>{{loan[column]}}</td>
+                {% endfor %}
+            </tr>    
+        {% endfor %}
+        
+    </table>
+</div>
+
+{% endblock%}

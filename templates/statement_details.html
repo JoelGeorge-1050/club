@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block statement_details %}
+<ul>
+    <li><a href="{{ url_for('loan_details',statement_id = statement_id)}}">loan</a></li>
+    <li><a href="{{ url_for('subscription_details',statement_id = statement_id) }}">subscription</a></li>
+
+</ul>
+
+{% endblock %}
+
+
+
+

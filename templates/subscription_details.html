@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block subscription_details %}
+
+<div class="subscription_details">
+    <h1>{{month}}subscription</h1>
+    <table>
+        <tr>
+            {% for heading in subs[0].keys() %}
+                <th>{{heading}}</th>
+            {% endfor %}
+        </tr>
+        {% for sub in subs %}
+            <tr>
+                {% for head in sub.keys()%}
+                <td>{{sub[head]}}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block new_statement %}
+<form action="{{url_for('new_statement')}}" method="post">
+    <label>{{month_label}}</label>
+    <input type="date" name="new_statement" min="{{min_date}}" max="{{max_date}}" required/>
+    <button type="submit">add</button>
+</form>
+{% endblock %}
